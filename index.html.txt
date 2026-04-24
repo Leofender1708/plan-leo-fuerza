@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plan Leo Fuerza</title>
+
+<style>
+body { font-family: Arial; background:#0d0d0d; color:#fff; margin:0; }
+h1 { text-align:center; padding:10px; }
+.container { padding:15px; }
+
+.card {
+  background:#1c1c1c;
+  margin:10px 0;
+  padding:15px;
+  border-radius:12px;
+  box-shadow: 0 0 10px rgba(0,255,100,0.2);
+}
+
+input {
+  width:70px;
+  margin-left:10px;
+}
+
+button {
+  background:#00c853;
+  border:none;
+  padding:10px;
+  border-radius:6px;
+  margin-top:10px;
+  color:white;
+  font-weight:bold;
+}
+
+.progress {
+  background:#333;
+  border-radius:10px;
+  overflow:hidden;
+  margin-top:10px;
+}
+
+.bar {
+  height:10px;
+  background:#00c853;
+  width:0%;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>?? Plan Leo Fuerza</h1>
+
+<div class="container">
+
+<!-- EJERCICIO -->
+<div class="card">
+<h2>Sentadilla</h2>
+
+Fuerza 80% <input id="sq1"><br>
+Hipertrofia 65% <input id="sq2"><br>
+Liviano 50% <input id="sq3"><br>
+
+<button onclick="guardar('sq')">Guardar</button>
+
+<div class="progress">
+<div id="bar-sq" class="bar"></div>
+</div>
+
+</div>
+
+<div class="card">
+<h2>Press Banca</h2>
+
+Fuerza 80% <input id="bp1"><br>
+Hipertrofia 65% <input id="bp2"><br>
+Liviano 50% <input id="bp3"><br>
+
+<button onclick="guardar('bp')">Guardar</button>
+
+<div class="progress">
+<div id="bar-bp" class="bar"></div>
+</div>
+
+</div>
+
+<div class="card">
+<h2>Jalón / Dominadas</h2>
+
+Fuerza 80% <input id="dl1"><br>
+Hipertrofia 65% <input id="dl2"><br>
+Liviano 50% <input id="dl3"><br>
+
+<button onclick="guardar('dl')">Guardar</button>
+
+<div class="progress">
+<div id="bar-dl" class="bar"></div>
+</div>
+
+</div>
+
+<div class="card">
+<h2>? Timer</h2>
+<button onclick="timer(60)">60s</button>
+<button onclick="timer(90)">90s</button>
+<p id="t"></p>
+</div>
+
+</div>
+
+<script>
+
+function guardar(prefix){
+  let total = 0;
+
+  for(let i=1;i<=3;i++){
+    let val = document.getElementById(prefix+i).value;
+    localStorage.setItem(prefix+i, val);
+    if(val) total++;
+  }
+
+  let progress = (total/3)*100;
+  document.getElementById("bar-"+prefix).style.width = progress + "%";
+}
+
+function cargar(){
+  ["sq","bp","dl"].forEach(prefix=>{
+    let total = 0;
+
+    for(let i=1;i<=3;i++){
+      let val = localStorage.getItem(prefix+i);
+      if(val){
+        document.getElementById(prefix+i).value = val;
+        total++;
+      }
+    }
+
+    let progress = (total/3)*100;
+    document.getElementById("bar-"+prefix).style.width = progress + "%";
+  });
+}
+
+function timer(s){
+  let t = s;
+  let el = document.getElementById("t");
+
+  let i = setInterval(()=>{
+    el.innerText = t + " seg";
+    t--;
+    if(t<0) clearInterval(i);
+  },1000);
+}
+
+window.onload = cargar;
+
+</script>
+
+</body>
+</html>
